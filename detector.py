@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Colonial Pipeline senaryosu: SSH auth.log uzerinde tespit araci (v1)."""
+"""Colonial Pipeline senaryosu: SSH auth.log uzerinde tespit araci (v2)."""
 import argparse
 import json
 import re
@@ -14,6 +14,7 @@ LINE = re.compile(
 BAD_USERS = {"admin", "test", "oracle", "root", "guest", "vpn"}  # imza listesi
 SHORT = (timedelta(minutes=10), 5)    # hizli deneme: 10 dakikada 5 hata
 LONG = (timedelta(hours=24), 10)      # yavas deneme: 24 saatte 10 hata
+FEW_FAILURES = 3                      # bilinmeyen IP ile birlikte supheli
 DORMANT = timedelta(days=90)          # bu kadar giris yoksa hesap "uykuda"
 WORK_HOURS = range(8, 19)             # 08:00 - 18:59
 
@@ -60,17 +61,25 @@ def detect(lines, baseline):
             continue
 
         # Basarili giris: hem hesaba hem IP'ye gore say (IP degistirmeye karsi)
+        known = ip in baseline.get(user, {}).get("known_ips", [])
+        over_limit = False
         for window, limit in (SHORT, LONG):
             recent = [f for f in failures if now - f["time"] <= window]
             by_user = sum(f["user"] == user for f in recent)
             by_ip = sum(f["ip"] == ip for f in recent)
             if max(by_user, by_ip) >= limit:
                 alerts.append(alert(event, "success_after_failures", "T1110", "critical"))
+                over_limit = True
                 break
+
+        # v2: esigin altinda kalsa da yabanci IP + birkac hata birlikte supheli
+        total = max(sum(f["user"] == user for f in failures), sum(f["ip"] == ip for f in failures))
+        if not over_limit and not known and total >= FEW_FAILURES:
+            alerts.append(alert(event, "failures_then_unknown_ip", "T1110", "high"))
 
         if user in last_login and now - last_login[user] > DORMANT:
             alerts.append(alert(event, "dormant_account_login", "T1078", "critical"))
-        if ip not in baseline.get(user, {}).get("known_ips", []):
+        if not known:
             alerts.append(alert(event, "unknown_source_ip", "T1133", "medium"))
         if now.hour not in WORK_HOURS:
             alerts.append(alert(event, "off_hours_login", "T1078", "medium"))

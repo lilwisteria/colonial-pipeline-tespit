@@ -36,6 +36,8 @@ her giriş satırı için:
     eğer Accepted:
         eğer son 10 dk'da >= 5 veya 24 saatte >= 10 hata (aynı hesap VEYA aynı IP):
             ALARM success_after_failures (T1110, critical)
+        eğer yukarıdaki çıkmadı VE IP bilinmiyor VE 24 saatte >= 3 hata:
+            ALARM failures_then_unknown_ip (T1110, high)      # v2
         eğer hesap 90 günden uzun süredir kullanılmamış:
             ALARM dormant_account_login (T1078, critical)
         eğer IP hesabın bilinen IP'lerinde yok:
@@ -51,6 +53,7 @@ her giriş satırı için:
 - **Alarm başarılı girişte:** Parola denemesinin işe yaradığı an en kritik andır.
 
 ## Bilinen sınırlamalar
-- 24 saatte 10'un altında kalan yavaş denemeler eşik kuralına takılmaz.
+- Bilinen IP'den 24 saatte 10'un altında yapılan denemeler hata sayımına takılmaz.
+- 24 saatte 3'ten az hata yapan saldırgan hata sayımına takılmaz.
 - `baseline.json` elle hazırlanır.
 - Doğru parolayla, bilinen IP'den, mesai içinde, aktif hesaba yapılan giriş görünmez.

@@ -27,10 +27,11 @@ Her alarm tek satır JSON olarak yazılır.
 | unknown_source_ip | davranış | T1133 | Hesap daha önce görülmeyen bir adresten giriyor |
 | off_hours_login | davranış | T1078 | 08:00-19:00 dışında giriş |
 | success_after_failures | eşik | T1110 | 10 dk'da 5 veya 24 saatte 10 hatadan sonra başarı (hesaba veya IP'ye göre) |
+| failures_then_unknown_ip | davranış (v2) | T1110 | Eşik altı deneme + bilinmeyen IP |
 | signature_common_username | imza | T1110 | Sık denenen kullanıcı adları |
 
 ## Bilinen sınırlamalar
 - `baseline.json` elle hazırlanmış senaryo verisidir.
-- Eşiğin altında kalan çok yavaş denemeler yakalanmaz.
+- 24 saatte 3'ten az hata yapan veya bilinen IP'den 10'un altında deneyen saldırgan hata sayımına takılmaz.
 - Sayımlar yalnızca verilen log dosyasıyla sınırlıdır; araç canlı akışı izlemez.
 - Bilinen IP'den, mesai içinde, aktif hesapla yapılan giriş alarm üretmez.

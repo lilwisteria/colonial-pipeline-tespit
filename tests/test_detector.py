@@ -23,6 +23,11 @@ class DetectorTest(unittest.TestCase):
             "dormant_account_login", "unknown_source_ip", "off_hours_login",
         })
 
+    def test_few_failures_from_unknown_ip(self):
+        found = rules("slow.log")
+        self.assertIn("failures_then_unknown_ip", found)
+        self.assertNotIn("success_after_failures", found)
+
 
 if __name__ == "__main__":
     unittest.main()
