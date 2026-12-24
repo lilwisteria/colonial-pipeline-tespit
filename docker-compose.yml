@@ -1,0 +1,27 @@
+services:
+  target:
+    build: .
+    image: colonial-lab
+    environment:
+      TZ: Europe/Istanbul
+    volumes:
+      - ./logs:/var/log
+    networks:
+      lab:
+        ipv4_address: 172.30.0.10
+
+  attacker:
+    image: colonial-lab
+    depends_on:
+      - target
+    command: ["sleep", "infinity"]
+    networks:
+      lab:
+        ipv4_address: 172.30.0.50
+
+networks:
+  lab:
+    internal: true   # dis aga kapali
+    ipam:
+      config:
+        - subnet: 172.30.0.0/24

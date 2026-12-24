@@ -1,0 +1,36 @@
+2026-12-24T17:34:24.171507+03:00 a0efdde7fb56 sshd[1]: Server listening on 0.0.0.0 port 22.
+2026-12-24T17:34:24.171618+03:00 a0efdde7fb56 sshd[1]: Server listening on :: port 22.
+2026-12-24T17:34:36.122110+03:00 a0efdde7fb56 sshd[12]: Accepted password for eski.vpn from 172.30.0.50 port 38682 ssh2
+2026-12-24T17:34:36.125373+03:00 a0efdde7fb56 sshd[12]: pam_unix(sshd:session): session opened for user eski.vpn(uid=1001) by (uid=0)
+2026-12-24T17:34:36.134514+03:00 a0efdde7fb56 sshd[12]: pam_env(sshd:session): deprecated reading of user environment enabled
+2026-12-24T17:34:36.134629+03:00 a0efdde7fb56 sshd[12]: pam_env(sshd:session): Unable to open env file: /etc/default/locale: No such file or directory
+2026-12-24T17:34:36.190234+03:00 a0efdde7fb56 sshd[18]: Received disconnect from 172.30.0.50 port 38682:11: disconnected by user
+2026-12-24T17:34:36.190676+03:00 a0efdde7fb56 sshd[18]: Disconnected from user eski.vpn 172.30.0.50 port 38682
+2026-12-24T17:34:36.192384+03:00 a0efdde7fb56 sshd[12]: pam_unix(sshd:session): session closed for user eski.vpn
+2026-12-24T17:40:02.404478+03:00 a0efdde7fb56 sshd[21]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.30.0.50  user=eski.vpn
+2026-12-24T17:40:04.383624+03:00 a0efdde7fb56 sshd[21]: Failed password for eski.vpn from 172.30.0.50 port 42104 ssh2
+2026-12-24T17:40:06.181602+03:00 a0efdde7fb56 sshd[21]: Connection closed by authenticating user eski.vpn 172.30.0.50 port 42104 [preauth]
+2026-12-24T17:40:07.257646+03:00 a0efdde7fb56 sshd[23]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.30.0.50  user=eski.vpn
+2026-12-24T17:40:08.924768+03:00 a0efdde7fb56 sshd[23]: Failed password for eski.vpn from 172.30.0.50 port 42116 ssh2
+2026-12-24T17:40:09.102968+03:00 a0efdde7fb56 sshd[23]: Connection closed by authenticating user eski.vpn 172.30.0.50 port 42116 [preauth]
+2026-12-24T17:40:10.185741+03:00 a0efdde7fb56 sshd[25]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.30.0.50  user=eski.vpn
+2026-12-24T17:40:12.261031+03:00 a0efdde7fb56 sshd[25]: Failed password for eski.vpn from 172.30.0.50 port 36342 ssh2
+2026-12-24T17:40:13.946372+03:00 a0efdde7fb56 sshd[25]: Connection closed by authenticating user eski.vpn 172.30.0.50 port 36342 [preauth]
+2026-12-24T17:40:14.945730+03:00 a0efdde7fb56 sshd[27]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.30.0.50  user=eski.vpn
+2026-12-24T17:40:16.908946+03:00 a0efdde7fb56 sshd[27]: Failed password for eski.vpn from 172.30.0.50 port 36346 ssh2
+2026-12-24T17:40:18.734983+03:00 a0efdde7fb56 sshd[27]: Connection closed by authenticating user eski.vpn 172.30.0.50 port 36346 [preauth]
+2026-12-24T17:40:19.752740+03:00 a0efdde7fb56 sshd[29]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.30.0.50  user=eski.vpn
+2026-12-24T17:40:21.400375+03:00 a0efdde7fb56 sshd[29]: Failed password for eski.vpn from 172.30.0.50 port 42152 ssh2
+2026-12-24T17:40:21.611743+03:00 a0efdde7fb56 sshd[29]: Connection closed by authenticating user eski.vpn 172.30.0.50 port 42152 [preauth]
+2026-12-24T17:40:49.595830+03:00 a0efdde7fb56 sshd[31]: Accepted password for eski.vpn from 172.30.0.50 port 34384 ssh2
+2026-12-24T17:40:49.596823+03:00 a0efdde7fb56 sshd[31]: pam_unix(sshd:session): session opened for user eski.vpn(uid=1001) by (uid=0)
+2026-12-24T17:40:49.614524+03:00 a0efdde7fb56 sshd[31]: pam_env(sshd:session): deprecated reading of user environment enabled
+2026-12-24T17:40:49.614604+03:00 a0efdde7fb56 sshd[31]: pam_env(sshd:session): Unable to open env file: /etc/default/locale: No such file or directory
+2026-12-24T17:40:49.628384+03:00 a0efdde7fb56 sshd[37]: Received disconnect from 172.30.0.50 port 34384:11: disconnected by user
+2026-12-24T17:40:49.628642+03:00 a0efdde7fb56 sshd[37]: Disconnected from user eski.vpn 172.30.0.50 port 34384
+2026-12-24T17:40:49.629759+03:00 a0efdde7fb56 sshd[31]: pam_unix(sshd:session): session closed for user eski.vpn
+2026-12-24T17:41:58.118062+03:00 a0efdde7fb56 sshd[40]: Invalid user admin from 172.30.0.50 port 56882
+2026-12-24T17:41:58.125174+03:00 a0efdde7fb56 sshd[40]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-24T17:41:58.125270+03:00 a0efdde7fb56 sshd[40]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.30.0.50 
+2026-12-24T17:42:00.364347+03:00 a0efdde7fb56 sshd[40]: Failed password for invalid user admin from 172.30.0.50 port 56882 ssh2
+2026-12-24T17:42:01.322647+03:00 a0efdde7fb56 sshd[40]: Connection closed by invalid user admin 172.30.0.50 port 56882 [preauth]

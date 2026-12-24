@@ -1,0 +1,36 @@
+# Geri Dön ve Durdur: Colonial Pipeline
+
+SSH `auth.log` kayıtlarında ele geçirilmiş hesap kullanımını arayan tespit aracı. Yalnızca izole lab içindir.
+
+## Kurulum
+Python 3.10+ ve Docker gerekir.
+
+    docker compose up -d --build
+
+## Kullanım
+
+    python detector.py --input logs/auth.log
+    python -m unittest -v
+
+Her alarm tek satır JSON olarak yazılır.
+
+## Saldırı adımları (lab)
+
+    docker compose exec attacker sshpass -p yanlis ssh -o StrictHostKeyChecking=no eski.vpn@172.30.0.10 whoami
+    docker compose exec attacker sshpass -p Lab-Eski-2021 ssh -o StrictHostKeyChecking=no eski.vpn@172.30.0.10 whoami
+
+## Kurallar
+
+| Kural | Tür | ATT&CK | Gerekçe |
+|---|---|---|---|
+| dormant_account_login | davranış | T1078 | Gerçek olayda eski bir VPN profili kullanıldı |
+| unknown_source_ip | davranış | T1133 | Hesap daha önce görülmeyen bir adresten giriyor |
+| off_hours_login | davranış | T1078 | 08:00-19:00 dışında giriş |
+| success_after_failures | eşik | T1110 | 10 dk'da 5 veya 24 saatte 10 hatadan sonra başarı (hesaba veya IP'ye göre) |
+| signature_common_username | imza | T1110 | Sık denenen kullanıcı adları |
+
+## Bilinen sınırlamalar
+- `baseline.json` elle hazırlanmış senaryo verisidir.
+- Eşiğin altında kalan çok yavaş denemeler yakalanmaz.
+- Sayımlar yalnızca verilen log dosyasıyla sınırlıdır; araç canlı akışı izlemez.
+- Bilinen IP'den, mesai içinde, aktif hesapla yapılan giriş alarm üretmez.

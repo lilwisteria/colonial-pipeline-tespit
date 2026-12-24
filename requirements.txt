@@ -1,0 +1,1 @@
+# Harici kutuphane gerekmez (yalnizca Python 3.10+ standart kutuphanesi)
