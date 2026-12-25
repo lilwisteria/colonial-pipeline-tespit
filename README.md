@@ -10,7 +10,7 @@ https://github.com/user-attachments/assets/https://github.com/user-attachments/a
 
 </div>
 
-[Temsili interaktif demo](demo.html) (indirip tarayıcıda açın; gerçek aracı çalıştırmaz)
+![Temsili demo animasyonu](demo.gif)
 
 ## Kurulum
 Python 3.10+ ve Docker gerekir.
