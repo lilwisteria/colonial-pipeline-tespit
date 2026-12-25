@@ -2,6 +2,10 @@
 
 SSH `auth.log` kayıtlarında ele geçirilmiş hesap kullanımını arayan tespit aracı. Yalnızca izole lab içindir.
 
+## Demo
+
+https://github.com/user-attachments/assets/5a65fb4f-fd89-4713-a3f9-6e7292592535
+
 ## Kurulum
 Python 3.10+ ve Docker gerekir.
 
