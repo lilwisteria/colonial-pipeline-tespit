@@ -15,8 +15,18 @@ Kaynak: lab `logs/auth.log`, 24.12.2026. Kaynak IP tüm denemelerde 172.30.0.50.
 Süre, senaryonun ilk log satırı ile alarmı üreten log satırı arasındaki farktır. Araç canlı izlemez; alarm, araç çalıştırıldığında görülür.
 
 ## Yanlış pozitif / yanlış negatif
-- **Yanlış pozitif:** `samples/clean.log` üzerinde 0 alarm. Bu örnek yalnızca 1 hatalı ve 1 başarılı girişten oluşur.
-- **Lab logu:** Normal kullanıcı trafiği içermediği için gerçek bir yanlış pozitif oranı ölçülemedi.
+Yanlış pozitif ölçümü `python yanlis_pozitif.py` ile yapılır: 4 hafta, 5 kullanıcı, sentetik ve saldırısız trafik.
+
+| Ölçüm | Sonuç |
+|---|---|
+| Meşru başarılı giriş | 103 |
+| Alarm alan giriş | 3 (%2,9) |
+| off_hours_login | 1 (fazla mesai) |
+| unknown_source_ip | 2 (evden bağlanma) |
+| failures_then_unknown_ip | 1 (evden, parolasını 3 kez yanlış yazan kullanıcı) |
+
+- **Sınır:** Veri sentetiktir. Üç zor durum (fazla mesai ve iki evden bağlanma) elle eklendi; oran bu varsayımlara bağlıdır, gerçek kurum oranı değildir.
+- **v2'nin bedeli:** `failures_then_unknown_ip`, parolasını unutan meşru bir kullanıcıyı da `high` seviyede işaretler.
 - **Yanlış negatif:** v1, senaryo 4'teki parola denemesini yakalamadı; yalnızca bilinmeyen IP uyarısı verdi.
 
 ## Not
