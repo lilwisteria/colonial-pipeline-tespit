@@ -2,6 +2,37 @@
 
 SSH `auth.log` kayıtlarında ele geçirilmiş hesap kullanımını arayan tespit aracı. Yalnızca izole lab içindir.
 
+## Demo
+
+<div align="center">
+
+https://github.com/user-attachments/assets/https://github.com/user-attachments/assets/1a230449-41df-4737-b2b4-043f0234ffae
+
+</div>
+
+## Demo Akışı
+
+| Adım | Senaryo | Alarm |
+|---|---|---|
+| 1 | `eski.vpn` için 5 yanlış parola | `brute_force_attempt` 🟡 |
+| 2 | Doğru parolayla giriş | `success_after_failures` 🔴 |
+| 3 | `detector.py` log'u analiz ediyor | JSON alarmlar |
+| 4 | Testler çalışıyor | 5/5 ✅ |
+
+## Mimari
+
+```mermaid
+flowchart LR
+    A["attacker<br/>172.30.0.50"] -- SSH --> T["target<br/>172.30.0.10"]
+    T -- rsyslog --> L[("auth.log")]
+    L --> D["detector.py"]
+    B[("baseline.json")] --> D
+    D --> J["JSON alarm"]
+
+
+
+
+
 ## Kurulum
 Python 3.10+ ve Docker gerekir.
 
