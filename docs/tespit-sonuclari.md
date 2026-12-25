@@ -15,7 +15,7 @@ Kaynak: lab `logs/auth.log`, 24.12.2026. Kaynak IP tüm denemelerde 172.30.0.50.
 Süre, senaryonun ilk log satırı ile alarmı üreten log satırı arasındaki farktır. Araç canlı izlemez; alarm, araç çalıştırıldığında görülür.
 
 ## Yanlış pozitif / yanlış negatif
-Yanlış pozitif ölçümü `python yanlis_pozitif.py` ile yapılır: 4 hafta, 5 kullanıcı, sentetik ve saldırısız trafik.
+Yanlış pozitif ölçümü `python src/yanlis_pozitif.py` ile yapılır: 4 hafta, 5 kullanıcı, sentetik ve saldırısız trafik.
 
 | Ölçüm | Sonuç |
 |---|---|
@@ -29,7 +29,7 @@ Yanlış pozitif ölçümü `python yanlis_pozitif.py` ile yapılır: 4 hafta, 5
 - **v2'nin bedeli:** `failures_then_unknown_ip`, parolasını unutan meşru bir kullanıcıyı da `high` seviyede işaretler.
 - **Yanlış negatif:** v1, senaryo 4'teki parola denemesini yakalamadı; yalnızca bilinmeyen IP uyarısı verdi.
 
-## Yanlış negatif ölçümü (`python yanlis_negatif.py`, v3)
+## Yanlış negatif ölçümü (`python src/yanlis_negatif.py`, v3)
 
 | Senaryo (sentetik log) | Alarm |
 |---|---|

@@ -1,11 +1,14 @@
 import json
+import sys
 import unittest
 from pathlib import Path
 
-from detector import detect
-
 ROOT = Path(__file__).resolve().parent.parent
-BASELINE = json.loads((ROOT / "baseline.json").read_text(encoding="utf-8"))
+sys.path.insert(0, str(ROOT / "src"))
+
+from detector import detect  # noqa: E402
+
+BASELINE = json.loads((ROOT / "src" / "baseline.json").read_text(encoding="utf-8"))
 
 
 def rules(name):

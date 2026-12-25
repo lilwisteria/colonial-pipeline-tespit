@@ -10,7 +10,24 @@ https://github.com/user-attachments/assets/1a230449-41df-4737-b2b4-043f0234ffae
 
 </div>
 
-![Temsili demo animasyonu](demo.gif)
+![Temsili demo animasyonu](demo/demo.gif)
+
+## Mimari
+
+`attacker` -> `target` (SSH) -> `logserver` (rsyslog) -> `logs/auth.log` -> `detector.py` -> JSON alarm
+
+Log sunucusu ayrı bir ağdadır; saldırgan ona doğrudan erişemez.
+
+## Klasör yapısı
+
+| Klasör | İçerik |
+|---|---|
+| `src/` | Tespit aracı, baseline ve ölçüm betikleri |
+| `lab/` | Docker imajı ve rsyslog ayarları |
+| `tests/`, `samples/` | Otomatik testler ve örnek loglar |
+| `logs/` | Lab'dan toplanan ham kayıtlar |
+| `docs/` | Olay analizi, tasarım, sonuçlar, atlatma kayıtları, rapor, sunum |
+| `demo/` | Ekran kaydı ve temsili animasyon |
 
 ## Kurulum
 Python 3.10+ ve Docker gerekir.
@@ -19,19 +36,12 @@ Python 3.10+ ve Docker gerekir.
 
 ## Kullanım
 
-    python detector.py --input logs/auth.log
+    python src/detector.py --input logs/auth.log
     python -m unittest -v
-    python yanlis_pozitif.py
-    python yanlis_negatif.py
+    python src/yanlis_pozitif.py
+    python src/yanlis_negatif.py
 
-Her alarm tek satır JSON olarak yazılır.
-
-## Saldırı adımları (lab)
-
-    # PowerShell: 5 hatali deneme
-    1..5 | ForEach-Object { docker compose exec attacker sshpass -p yanlis ssh -o StrictHostKeyChecking=no eski.vpn@172.30.0.10 whoami }
-    # sonra dogru parola
-    docker compose exec attacker sshpass -p Lab-Eski-2021 ssh -o StrictHostKeyChecking=no eski.vpn@172.30.0.10 whoami
+Her alarm tek satır JSON olarak yazılır. Saldırı adımları: [docs/saldiri-adimlari.md](docs/saldiri-adimlari.md).
 
 ## Kurallar
 
@@ -46,7 +56,7 @@ Her alarm tek satır JSON olarak yazılır.
 | signature_common_username | imza | T1110 | Sık denenen kullanıcı adları |
 
 ## Bilinen sınırlamalar
-- `baseline.json` elle hazırlanmış senaryo verisidir.
+- `src/baseline.json` elle hazırlanmış senaryo verisidir.
 - 24 saatte 3'ten az hata yapan veya bilinen IP'den 10'un altında deneyen saldırgan hata sayımına takılmaz.
 - Sayımlar yalnızca verilen log dosyasıyla sınırlıdır; araç canlı akışı izlemez.
 - Bilinen IP'den, mesai içinde, aktif hesapla yapılan giriş alarm üretmez.

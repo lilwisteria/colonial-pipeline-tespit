@@ -1,14 +1,29 @@
 services:
-  target:
-    build: .
+  logserver:
+    build: ./lab
     image: colonial-lab
     environment:
       TZ: Europe/Istanbul
+    command: ["rsyslogd", "-n", "-f", "/etc/log-sunucusu.conf"]
     volumes:
-      - ./logs:/var/log
+      - ./lab/log-sunucusu.conf:/etc/log-sunucusu.conf:ro
+      - ./logs:/var/log/merkez
+    networks:
+      - lognet
+
+  target:
+    image: colonial-lab
+    hostname: target
+    depends_on:
+      - logserver
+    environment:
+      TZ: Europe/Istanbul
+    volumes:
+      - ./lab/log-yonlendirme.conf:/etc/rsyslog.d/90-yonlendirme.conf:ro
     networks:
       lab:
         ipv4_address: 172.30.0.10
+      lognet:
 
   attacker:
     image: colonial-lab
@@ -25,3 +40,5 @@ networks:
     ipam:
       config:
         - subnet: 172.30.0.0/24
+  lognet:
+    internal: true   # saldirgan bu aga bagli degil

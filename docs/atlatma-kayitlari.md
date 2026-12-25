@@ -13,7 +13,7 @@ Bu bir öz testtir; Gün 6'daki akran atlatması değildir.
 | Kalan açık | 3'ten az hata veya bilinen IP'den eşik altı deneme |
 
 ## Deneme 2-4: sentetik loglarla öz test (25.12.2026)
-Canlı lab'da değil, `yanlis_negatif.py` içindeki üretilmiş loglarla yapıldı.
+Canlı lab'da değil, `src/yanlis_negatif.py` içindeki üretilmiş loglarla yapıldı.
 
 | Teknik | Sonuç | Açıklama |
 |---|---|---|

@@ -4,14 +4,15 @@
 Ele geçirilmiş bir hesapla yapılan girişi, saldırının ilk adımında (veri çalınmadan önce) yakalamak.
 
 ## Veri kaynağı
-Hedef sunucudaki `logs/auth.log`. Lab'da VPN yerine MFA'sız SSH kullanılır. Araç dosyayı sonradan okur, canlı akışı izlemez.
+Hedef sunucu kimlik doğrulama kayıtlarını rsyslog ile ayrı bir log sunucusuna gönderir; araç oradaki `logs/auth.log` dosyasını okur. Log sunucusu saldırganın ağında değildir; hedefteki yerel kayıtlar silinse de kopya kalır. Lab'da VPN yerine MFA'sız SSH kullanılır. Araç dosyayı sonradan okur, canlı akışı izlemez.
 
 ## Mimari
 
 ```mermaid
 flowchart LR
     A[attacker<br/>172.30.0.50] -->|SSH| T[target<br/>172.30.0.10]
-    T -->|rsyslog| L[auth.log]
+    T -->|rsyslog TCP 514, ayrı ağ| S[logserver]
+    S --> L[auth.log]
     L --> P[parse<br/>regex]
     B[baseline.json] --> D
     P --> D[detect<br/>kurallar]

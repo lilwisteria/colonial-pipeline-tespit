@@ -4,6 +4,7 @@ import argparse
 import json
 import re
 from datetime import datetime, timedelta
+from pathlib import Path
 
 # Ornek: 2026-12-24T17:34:36.122110+03:00 host sshd[12]: Accepted password for ali from 1.2.3.4 port 5 ssh2
 LINE = re.compile(
@@ -99,7 +100,7 @@ def detect(lines, baseline):
 def main():
     parser = argparse.ArgumentParser(description="SSH auth.log tespit araci")
     parser.add_argument("--input", required=True, help="auth.log dosyasi")
-    parser.add_argument("--baseline", default="baseline.json", help="hesap gecmisi")
+    parser.add_argument("--baseline", default=Path(__file__).with_name("baseline.json"), help="hesap gecmisi")
     args = parser.parse_args()
 
     with open(args.baseline, encoding="utf-8") as f:
