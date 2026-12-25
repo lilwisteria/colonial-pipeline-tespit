@@ -1,8 +1,8 @@
-# Olay Analiz Raporu: Colonial Pipeline
+﻿# Olay Analiz Raporu: Colonial Pipeline
 
 ## 1. Künye
 
-- **Ad soyad / Yağmur \İnceer / 
+Yağmur İnceer
 - **Olay:** Colonial Pipeline fidye yazılımı saldırısı, Nisan–Mayıs 2021
 - **Etkilenen kurum:** Colonial Pipeline (ABD, akaryakıt boru hattı işletmecisi)
 - **Zafiyet:** Belirli bir CVE yok. MFA (çok faktörlü doğrulama) istemeyen eski bir VPN profili, ele geçirilmiş bir çalışan parolasıyla kullanıldı.
