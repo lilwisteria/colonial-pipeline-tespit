@@ -11,12 +11,16 @@ Python 3.10+ ve Docker gerekir.
 
     python detector.py --input logs/auth.log
     python -m unittest -v
+    python yanlis_pozitif.py
+    python yanlis_negatif.py
 
 Her alarm tek satır JSON olarak yazılır.
 
 ## Saldırı adımları (lab)
 
-    docker compose exec attacker sshpass -p yanlis ssh -o StrictHostKeyChecking=no eski.vpn@172.30.0.10 whoami
+    # PowerShell: 5 hatali deneme
+    1..5 | ForEach-Object { docker compose exec attacker sshpass -p yanlis ssh -o StrictHostKeyChecking=no eski.vpn@172.30.0.10 whoami }
+    # sonra dogru parola
     docker compose exec attacker sshpass -p Lab-Eski-2021 ssh -o StrictHostKeyChecking=no eski.vpn@172.30.0.10 whoami
 
 ## Kurallar
@@ -28,6 +32,7 @@ Her alarm tek satır JSON olarak yazılır.
 | off_hours_login | davranış | T1078 | 08:00-19:00 dışında giriş |
 | success_after_failures | eşik | T1110 | 10 dk'da 5 veya 24 saatte 10 hatadan sonra başarı (hesaba veya IP'ye göre) |
 | failures_then_unknown_ip | davranış (v2) | T1110 | Eşik altı deneme + bilinmeyen IP |
+| brute_force_attempt | eşik (v3) | T1110 | Başarı olmasa da 10 dk'da 5 veya 24 saatte 10 hata |
 | signature_common_username | imza | T1110 | Sık denenen kullanıcı adları |
 
 ## Bilinen sınırlamalar

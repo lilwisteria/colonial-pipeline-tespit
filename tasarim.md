@@ -33,6 +33,8 @@ her giriş satırı için:
         denemeyi listeye ekle
         eğer kullanıcı sık denenen adlardan biri:
             ALARM signature_common_username (T1110, low)
+        eğer hata sayısı eşiğe (5/10 dk veya 10/24 saat) yeni ulaştıysa:
+            ALARM brute_force_attempt (T1110, medium)         # v3
     eğer Accepted:
         eğer son 10 dk'da >= 5 veya 24 saatte >= 10 hata (aynı hesap VEYA aynı IP):
             ALARM success_after_failures (T1110, critical)

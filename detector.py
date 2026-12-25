@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Colonial Pipeline senaryosu: SSH auth.log uzerinde tespit araci (v2)."""
+"""Colonial Pipeline senaryosu: SSH auth.log uzerinde tespit araci (v3)."""
 import argparse
 import json
 import re
@@ -58,6 +58,14 @@ def detect(lines, baseline):
             failures.append(event)
             if user in BAD_USERS:
                 alerts.append(alert(event, "signature_common_username", "T1110", "low"))
+            # v3: basarili giris olmasa da deneme dalgasini bildir (sayac esige ulastiginda bir kez)
+            for window, limit in (SHORT, LONG):
+                recent = [f for f in failures if now - f["time"] <= window]
+                by_user = sum(f["user"] == user for f in recent)
+                by_ip = sum(f["ip"] == ip for f in recent)
+                if limit in (by_user, by_ip):
+                    alerts.append(alert(event, "brute_force_attempt", "T1110", "medium"))
+                    break
             continue
 
         # Basarili giris: hem hesaba hem IP'ye gore say (IP degistirmeye karsi)

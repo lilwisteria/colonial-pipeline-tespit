@@ -19,7 +19,7 @@ class DetectorTest(unittest.TestCase):
 
     def test_attack_log_triggers_all_rules(self):
         self.assertEqual(rules("attack.log"), {
-            "signature_common_username", "success_after_failures",
+            "signature_common_username", "success_after_failures", "brute_force_attempt",
             "dormant_account_login", "unknown_source_ip", "off_hours_login",
         })
 
@@ -27,6 +27,12 @@ class DetectorTest(unittest.TestCase):
         found = rules("slow.log")
         self.assertIn("failures_then_unknown_ip", found)
         self.assertNotIn("success_after_failures", found)
+
+    def test_failed_brute_force_is_reported(self):
+        self.assertIn("brute_force_attempt", rules("failed_bruteforce.log"))
+
+    def test_ip_rotation_is_counted_by_account(self):
+        self.assertIn("success_after_failures", rules("rotate.log"))
 
 
 if __name__ == "__main__":
