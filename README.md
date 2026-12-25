@@ -6,7 +6,7 @@ SSH `auth.log` kayıtlarında ele geçirilmiş hesap kullanımını arayan tespi
 
 <div align="center">
 
-https://github.com/user-attachments/assets/https://github.com/user-attachments/assets/1a230449-41df-4737-b2b4-043f0234ffae
+https://github.com/user-attachments/assets/1a230449-41df-4737-b2b4-043f0234ffae
 
 </div>
 
